@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>情侣升温小站 💗</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.10);
+      --text:#eef1ff;
+      --muted:#9aa6d6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"PingFang SC","Microsoft Yahei",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(255,87,150,.28), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, rgba(82,120,255,.22), transparent 60%),
+        var(--bg);
+    }
+    header{max-width:1100px;margin:0 auto;padding:22px 18px 10px}
+    h1{margin:0 0 6px;font-size:22px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;line-height:1.5}
+    main{max-width:1100px;margin:0 auto;padding:10px 18px 40px;display:grid;grid-template-columns:360px 1fr;gap:14px}
+    @media (max-width:980px){main{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 12px 40px rgba(0,0,0,.25);
+    }
+    .card h2{margin:0 0 10px;font-size:14px;color:#dbe1ff;letter-spacing:.3px}
+    label{display:block;margin:10px 0 6px;font-size:12px;color:var(--muted)}
+    input,textarea,select{
+      width:100%;padding:10px 11px;border-radius:14px;
+      border:1px solid var(--line);background:rgba(0,0,0,.18);
+      color:var(--text);outline:none;
+    }
+    textarea{min-height:70px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;
+    }
+    button:hover{background:rgba(255,255,255,.12)}
+    .primary{background:rgba(255,87,150,.28);border-color:rgba(255,87,150,.45)}
+    .primary:hover{background:rgba(255,87,150,.36)}
+    .ghost{background:transparent}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      padding:5px 10px;border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      font-size:12px;color:#dbe1ff;
+    }
+    .big{
+      font-size:18px;line-height:1.55;
+      padding:12px;border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.18);
+      white-space:pre-wrap;
+    }
+    .muted{color:var(--muted)}
+    .hr{height:1px;background:var(--line);margin:12px 0}
+    .list{margin:8px 0 0;padding-left:18px}
+    .mono{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:12px;white-space:pre-wrap;word-break:break-word;
+      background:rgba(0,0,0,.22);border:1px solid var(--line);
+      border-radius:16px;padding:10px;
+    }
+    .meterWrap{display:flex;gap:10px;align-items:center}
+    .meter{flex:1;height:10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);overflow:hidden}
+    .meter > i{display:block;height:100%;width:0%;background:linear-gradient(90deg, rgba(255,87,150,.6), rgba(82,120,255,.6))}
+    .tiny{font-size:12px}
+    .timer{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.18);
+      padding:10px 12px;
+    }
+    .time{font-size:18px;font-weight:700;letter-spacing:.8px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>情侣升温小站 💗</h1>
+  <div class="sub">今天就做一件小事：<b>认真聊 15 分钟</b>，做 1 个小挑战，留 1 句“我喜欢你因为…”。本页可离线使用，支持导出纪念 JSON。</div>
+</header>
+
+<main>
+  <!-- 左侧：设置与工具 -->
+  <section class="card">
+    <h2>你们的信息（可选）</h2>
+    <div class="row">
+      <div>
+        <label>你怎么称呼 TA</label>
+        <input id="ta" placeholder="比如：小张 / 宝 / 亲爱的" value="TA"/>
+      </div>
+      <div>
+        <label>今天的主题</label>
+        <select id="theme">
+          <option>轻松升温</option>
+          <option>深度了解</option>
+          <option>回忆杀</option>
+          <option>未来计划</option>
+          <option>解决小摩擦</option>
+        </select>
+      </div>
+    </div>
+
+    <label>今天想对 TA 说的一句话（写下就更容易说出口）</label>
+    <textarea id="line" placeholder="例如：谢谢你今天陪我… / 我很喜欢你…"></textarea>
+
+    <div class="btns">
+      <button class="primary" id="genBtn">开始升温 ✨</button>
+      <button id="newQBtn">换一张问题卡</button>
+      <button id="newChallengeBtn">换一个小挑战</button>
+    </div>
+
+    <div class="hr"></div>
+
+    <h2>15 分钟专注约会计时器</h2>
+    <div class="timer">
+      <div>
+        <div class="muted tiny">建议：放下手机、面对面、一次只聊一个问题</div>
+        <div class="time" id="timeText">15:00</div>
+      </div>
+      <div class="btns" style="margin:0">
+        <button class="primary" id="startTimer">开始</button>
+        <button id="pauseTimer">暂停</button>
+        <button class="ghost" id="resetTimer">重置</button>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <h2>恋爱兑换券（可下载）</h2>
+    <label>券内容</label>
+    <input id="couponText" placeholder="例如：一次认真拥抱 / 一次一起散步 / 一顿我请你"/>
+    <div class="btns">
+      <button class="primary" id="makeCoupon">生成兑换券</button>
+      <button id="downloadCoupon">下载图片</button>
+    </div>
+    <canvas id="couponCanvas" width="900" height="520" style="width:100%;border-radius:16px;border:1px solid var(--line);margin-top:10px;background:rgba(0,0,0,.18)"></canvas>
+
+    <div class="hr"></div>
+
+    <div class="btns">
+      <button id="copyJson">复制纪念 JSON</button>
+      <button id="downloadJson">下载纪念 JSON</button>
+      <button class="ghost" id="resetAll">重置</button>
+    </div>
+
+    <div class="muted tiny" style="margin-top:10px">
+      小提示：你也可以把这个文件放到 GitHub Pages / Netlify 生成链接发给 TA。
+    </div>
+  </section>
+
+  <!-- 右侧：内容区 -->
+  <section class="card">
+    <div class="chips" id="chips"></div>
+
+    <div class="hr"></div>
+
+    <h2>今日问题卡</h2>
+    <div class="big" id="questionBox">点击「开始升温」生成第一张问题卡。</div>
+    <div class="muted tiny" style="margin-top:8px">玩法：你问 TA 一次，TA 问你一次；每人至少说 30 秒。</div>
+
+    <div class="hr"></div>
+
+    <h2>今日小挑战</h2>
+    <div class="big" id="challengeBox">点击「开始升温」生成今日小挑战。</div>
+
+    <div class="hr"></div>
+
+    <h2>心动指数（一起打分）</h2>
+    <div class="row">
+      <div>
+        <label>我此刻的开心程度（0-10）</label>
+        <input id="scoreMe" type="range" min="0" max="10" value="7"/>
+      </div>
+      <div>
+        <label>我感受到被理解程度（0-10）</label>
+        <input id="scoreYou" type="range" min="0" max="10" value="7"/>
+      </div>
+    </div>
+    <div class="meterWrap">
+      <div class="meter"><i id="meterFill"></i></div>
+      <div class="chip" id="meterText">心动：70%</div>
+    </div>
+    <div class="muted tiny" id="meterAdvice" style="margin-top:8px"></div>
+
+    <div class="hr"></div>
+
+    <h2>今日纪念（写一句就够）</h2>
+    <label>我喜欢你，因为…</label>
+    <textarea id="because" placeholder="例如：你总能在我累的时候给我空间和支持"></textarea>
+    <label>今天我们做了什么（可选）</label>
+    <textarea id="did" placeholder="例如：一起散步/一起做饭/认真聊了 15 分钟"></textarea>
+
+    <div class="hr"></div>
+
+    <h2 class="muted tiny">纪念 JSON（自动生成，可复制/下载）</h2>
+    <div class="mono" id="jsonBox">{}</div>
+  </section>
+</main>
+
+<script>
+  const $ = (id)=>document.getElementById(id);
+
+  const QUESTIONS = {
+    "轻松升温": [
+      "如果把我们今天变成一部电影，你觉得片名叫什么？",
+      "你最近一次因为我偷偷开心，是哪一刻？",
+      "今天给我一个“可以更爱你一点”的小请求？",
+      "我做过最让你安心的一件小事是什么？",
+      "如果今晚有 1 小时空档，你最想和我做什么？",
+      "用三个词形容你眼中的我（认真版）",
+      "你最希望我把哪个小习惯改成“更贴心”的版本？",
+      "我们下次约会，你想增加哪个小仪式？",
+    ],
+    "深度了解": [
+      "你现在最在意的三件事是什么？我能怎么支持你？",
+      "你害怕的事情是什么？你希望我怎么陪你面对？",
+      "你觉得被爱最明显的信号是什么？",
+      "你过去的一次低谷是什么？当时最需要什么？",
+      "我们在一起后，你有哪些变化是你喜欢的？",
+      "你最想被我理解的一点是什么？",
+      "如果我们要制定“沟通公约”三条，会是什么？",
+      "你理想中的亲密关系，最重要的关键词是什么？",
+    ],
+    "回忆杀": [
+      "你第一次对我有好感的瞬间是什么？",
+      "我们最像“命中注定”的一刻是？",
+      "我做过最让你感动的事是什么（哪怕很小）？",
+      "如果把我们记忆做成相册，封面照是哪一张？",
+      "我们最值得再去一次的地方是哪里？为什么？",
+      "你最想复刻的一次约会是什么？",
+      "我们之间最可爱的“暗号/梗”是什么？",
+      "如果给过去的我们一句话，你会说什么？",
+    ],
+    "未来计划": [
+      "未来 1 个月你最想一起完成的一件小事是什么？",
+      "我们理想的周末长什么样？（起床-吃饭-活动）",
+      "如果今年只能去一次旅行，你想去哪里？怎么安排？",
+      "你希望我们在关系里各自成长的一点是什么？",
+      "未来我做什么会让你更有安全感？",
+      "你期待我们拥有怎样的家（氛围/习惯/节奏）？",
+      "我们可以一起建立一个长期小目标吗？是什么？",
+      "如果要写下“我们的 3 条愿望清单”，会是哪三条？",
+    ],
+    "解决小摩擦": [
+      "最近有没有一个小事让你不舒服？我想听你怎么感受的。",
+      "当我们意见不合时，你最希望我怎么做？",
+      "你觉得我在沟通里最容易踩的坑是什么？",
+      "我们可以约定一个“暂停词”吗？说出来就先抱一下/先停 10 分钟。",
+      "如果给彼此一个更好的表达方式，你希望我怎么说？",
+      "你最需要的“被理解方式”是什么？我可能没做到哪里？",
+      "下次争执时，我们能用什么方式让它更温柔？",
+      "我们各自愿意做的一个改变是什么？（小到具体动作）",
+    ]
+  };
+
+  const CHALLENGES = [
+    "做 1 次“认真拥抱”——不说话，抱 20 秒。",
+    "互相说 3 个具体的感谢（必须是具体行为，不许泛泛）。",
+    "给对方做 1 件小服务：倒水/按摩/收拾/点外卖（任选其一）。",
+    "把手机放远 15 分钟，只看对方，不看屏幕。",
+    "一起制定一个“下次约会小计划”：时间、地点、预算、主题。",
+    "给对方拍一张“今天最好看”的照片，并说出你喜欢的点。",
+    "一起做 5 分钟散步（原地也行），边走边聊一个问题卡。",
+    "各说一句：我现在最需要你做的一个小动作是…（并实现它）。",
+    "把你们的一个小矛盾写成“我们 vs 问题”，想 2 个解决动作。",
+    "互相送一句“具体夸奖”：从行为、品质、影响三个角度说。",
+  ];
+
+  const DEFAULT_COUPONS = [
+    "一次认真拥抱（20秒）",
+    "一顿我请你吃（你选）",
+    "一次一起散步（30分钟）",
+    "一次不带手机的约会（60分钟）",
+    "一次我给你按摩（10分钟）",
+    "一次你说了算（我全配合）",
+  ];
+
+  const state = {
+    question: "",
+    challenge: "",
+    theme: "轻松升温",
+    ta: "TA",
+    line: "",
+    because: "",
+    did: "",
+    scores: {happy:7, understood:7},
+    coupon: ""
+  };
+
+  function rand(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+  function setChips(){
+    const chips = [
+      `主题：${state.theme}`,
+      `对象：${state.ta || "TA"}`,
+      "玩法：轮流问答",
+      "建议：15分钟专注"
+    ].map(x=>`<span class="chip">${x}</span>`).join("");
+    $("chips").innerHTML = chips;
+  }
+
+  function newQuestion(){
+    const pool = QUESTIONS[state.theme] || QUESTIONS["轻松升温"];
+    state.question = rand(pool);
+    $("questionBox").textContent = state.question;
+    syncJSON();
+  }
+
+  function newChallenge(){
+    state.challenge = rand(CHALLENGES);
+    $("challengeBox").textContent = state.challenge;
+    syncJSON();
+  }
+
+  function meter(){
+    const s = (parseInt($("scoreMe").value,10) + parseInt($("scoreYou").value,10))/20; // 0-1
+    const pct = Math.round(s*100);
+    $("meterFill").style.width = pct + "%";
+    $("meterText").textContent = `心动：${pct}%`;
+
+    let advice = "";
+    if(pct >= 80) advice = "今天状态很棒！建议：把“我喜欢你因为…”写下来，今晚留个小仪式（拥抱/散步/合照）。";
+    else if(pct >= 60) advice = "状态不错～建议：选一个“深度了解/未来计划”的问题卡，聊 10 分钟再做一个小挑战。";
+    else if(pct >= 40) advice = "有点疲惫/分心。建议：先做“20秒拥抱 + 放下手机 5 分钟”，再聊问题卡。";
+    else advice = "可能需要更多安全感或空间。建议：先说感受，不讨论对错：‘我现在有点…我希望你…’。";
+    $("meterAdvice").textContent = advice;
+
+    state.scores.happy = parseInt($("scoreMe").value,10);
+    state.scores.understood = parseInt($("scoreYou").value,10);
+    syncJSON();
+  }
+
+  // ---- Timer ----
+  let total = 15*60, remain = total, timer = null;
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return `${m}:${s}`;
+  }
+  function renderTime(){ $("timeText").textContent = fmt(remain); }
+  function start(){
+    if(timer) return;
+    timer = setInterval(()=>{
+      remain = Math.max(0, remain-1);
+      renderTime();
+      if(remain === 0){
+        clearInterval(timer); timer = null;
+        alert("15 分钟到了！现在说一句：我喜欢你，因为…（写在页面里）");
+      }
+    }, 1000);
+  }
+  function pause(){
+    if(timer){ clearInterval(timer); timer=null; }
+  }
+  function reset(){
+    pause(); remain = total; renderTime();
+  }
+
+  // ---- Coupon canvas ----
+  const canvas = $("couponCanvas");
+  const ctx = canvas.getContext("2d");
+  function drawCoupon(text){
+    state.coupon = text;
+    const ta = state.ta || "TA";
+    const now = new Date();
+    const date = now.toLocaleDateString() + " " + now.toLocaleTimeString().slice(0,5);
+
+    // background
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const g = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    g.addColorStop(0, "rgba(255,87,150,0.35)");
+    g.addColorStop(1, "rgba(82,120,255,0.25)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    // card
+    roundRect(40,40,canvas.width-80,canvas.height-80,26, "rgba(15,18,35,0.80)", "rgba(255,255,255,0.14)");
+
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.font = "700 44px system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Microsoft Yahei";
+    ctx.fillText("恋爱兑换券", 80, 130);
+
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.font = "400 22px system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Microsoft Yahei";
+    ctx.fillText(`颁发给：${ta}`, 80, 175);
+    ctx.fillText(`时间：${date}`, 80, 210);
+
+    // main text
+    ctx.fillStyle = "rgba(255,255,255,0.95)";
+    ctx.font = "700 42px system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Microsoft Yahei";
+    wrapText(`可兑换：${text || rand(DEFAULT_COUPONS)}`, 80, 300, canvas.width-160, 54);
+
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.font = "400 20px system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Microsoft Yahei";
+    ctx.fillText("备注：本券有效期为“想用就用”。兑现方式：抱一下/说一句谢谢/认真看对方 5 秒。", 80, 440);
+
+    // stamp
+    ctx.save();
+    ctx.translate(canvas.width-190, 140);
+    ctx.rotate(-0.22);
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0,0,70,0,Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = "800 20px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("VALID", 0, -6);
+    ctx.fillText("LOVE", 0, 22);
+    ctx.restore();
+
+    syncJSON();
+  }
+
+  function roundRect(x,y,w,h,r,fill,stroke){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+    if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke(); }
+  }
+
+  function wrapText(text, x, y, maxWidth, lineHeight){
+    const words = text.split("");
+    let line = "";
+    for(let i=0;i<words.length;i++){
+      const test = line + words[i];
+      const w = ctx.measureText(test).width;
+      if(w > maxWidth && i>0){
+        ctx.fillText(line, x, y);
+        line = words[i];
+        y += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line, x, y);
+  }
+
+  // ---- JSON export ----
+  function syncFromInputs(){
+    state.ta = $("ta").value.trim() || "TA";
+    state.theme = $("theme").value;
+    state.line = $("line").value.trim();
+    state.because = $("because").value.trim();
+    state.did = $("did").value.trim();
+    setChips();
+    syncJSON();
+  }
+
+  function syncJSON(){
+    const out = {
+      meta: { version:"love-page-1.0", generated_at: new Date().toISOString() },
+      input: { ta: state.ta, theme: state.theme, one_line: state.line },
+      today: {
+        question_card: state.question,
+        challenge: state.challenge,
+        heart_score: state.scores,
+        because: state.because,
+        did: state.did,
+        coupon: state.coupon
+      }
+    };
+    $("jsonBox").textContent = JSON.stringify(out, null, 2);
+    window.__LOVE_JSON__ = out;
+  }
+
+  function copyJSON(){
+    const txt = $("jsonBox").textContent;
+    navigator.clipboard.writeText(txt).then(()=>alert("已复制纪念 JSON")).catch(()=>alert("复制失败，可手动全选复制"));
+  }
+  function downloadJSON(){
+    const data = window.__LOVE_JSON__ || {};
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "love_memory.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  function downloadCoupon(){
+    const a = document.createElement("a");
+    a.download = "love_coupon.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  }
+
+  // ---- events ----
+  $("genBtn").addEventListener("click", ()=>{
+    syncFromInputs();
+    newQuestion();
+    newChallenge();
+    meter();
+    drawCoupon($("couponText").value.trim() || rand(DEFAULT_COUPONS));
+  });
+  $("newQBtn").addEventListener("click", ()=>{ syncFromInputs(); newQuestion(); });
+  $("newChallengeBtn").addEventListener("click", ()=>{ syncFromInputs(); newChallenge(); });
+
+  $("scoreMe").addEventListener("input", meter);
+  $("scoreYou").addEventListener("input", meter);
+
+  $("startTimer").addEventListener("click", start);
+  $("pauseTimer").addEventListener("click", pause);
+  $("resetTimer").addEventListener("click", reset);
+
+  $("makeCoupon").addEventListener("click", ()=>{ syncFromInputs(); drawCoupon($("couponText").value.trim() || rand(DEFAULT_COUPONS)); });
+  $("downloadCoupon").addEventListener("click", downloadCoupon);
+
+  $("copyJson").addEventListener("click", copyJSON);
+  $("downloadJson").addEventListener("click", downloadJSON);
+
+  $("resetAll").addEventListener("click", ()=>{
+    $("ta").value="TA";
+    $("theme").value="轻松升温";
+    $("line").value="";
+    $("because").value="";
+    $("did").value="";
+    $("couponText").value="";
+    state.question=""; state.challenge=""; state.coupon="";
+    reset();
+    $("questionBox").textContent="点击「开始升温」生成第一张问题卡。";
+    $("challengeBox").textContent="点击「开始升温」生成今日小挑战。";
+    meter();
+    drawCoupon(rand(DEFAULT_COUPONS));
+    syncFromInputs();
+  });
+
+  // 初始
+  renderTime();
+  setChips();
+  meter();
+  drawCoupon(rand(DEFAULT_COUPONS));
+  syncJSON();
+</script>
+</body>
+</html>
